@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/*
+ * SparkConnect design tokens. System font stacks only — no web fonts are
+ * downloaded, so the UI renders identically offline.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-display:
+    ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --color-blush-50: #fff1f6;
+  --color-blush-100: #ffe3ee;
+  --color-blush-200: #ffc8dd;
+  --color-blush-300: #ff9ec2;
+  --color-blush-400: #fb6fa3;
+  --color-blush-500: #ef4b88;
+  --color-blush-600: #db2777;
+  --color-blush-700: #b81c61;
+  --color-blush-800: #961a51;
+  --color-blush-900: #7c1a46;
+
+  --color-iris-50: #f6f3ff;
+  --color-iris-100: #ede8ff;
+  --color-iris-200: #ddd4ff;
+  --color-iris-300: #c4b3ff;
+  --color-iris-400: #a688fc;
+  --color-iris-500: #8b5cf6;
+  --color-iris-600: #7c3aed;
+  --color-iris-700: #6a2bd0;
+  --color-iris-800: #5823a9;
+  --color-iris-900: #4a2189;
+
+  --color-ink-50: #f8f7fb;
+  --color-ink-100: #efedf5;
+  --color-ink-200: #dedae9;
+  --color-ink-300: #c0bad3;
+  --color-ink-400: #958db0;
+  --color-ink-500: #6f6789;
+  --color-ink-600: #554e6e;
+  --color-ink-700: #423c58;
+  --color-ink-800: #2c2740;
+  --color-ink-900: #1c1829;
+
+  --shadow-soft: 0 1px 2px rgb(28 24 41 / 0.04), 0 8px 24px -6px rgb(28 24 41 / 0.08);
+  --shadow-glow: 0 10px 30px -10px rgb(219 39 119 / 0.45), 0 6px 20px -8px rgb(124 58 237 / 0.35);
+  --shadow-card: 0 1px 1px rgb(28 24 41 / 0.03), 0 20px 50px -20px rgb(74 33 137 / 0.25);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink-50 font-sans text-ink-800;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-iris-500;
+  }
+
+  ::selection {
+    @apply bg-blush-200 text-ink-900;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-blush-600), var(--color-iris-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-spark-gradient {
+  background-image: linear-gradient(135deg, var(--color-blush-500) 0%, var(--color-iris-500) 100%);
+}
+
+@utility bg-aurora {
+  background-color: var(--color-ink-50);
+  background-image:
+    radial-gradient(60rem 40rem at 110% -10%, rgb(196 179 255 / 0.45), transparent 60%),
+    radial-gradient(50rem 36rem at -20% 10%, rgb(255 200 221 / 0.55), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgb(237 232 255 / 0.8), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
